@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ ÔN TẬP _ SỐ 4</title>
+    
+    <!-- Cấu hình và tải MathJax để render công thức Toán học -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax initial render complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h1 { font-size: 24px; margin-bottom: 5px; }
+        .section-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        .question-text {
+            font-weight: bold;
+            color: #0000ff; /* Chữ màu xanh giống đề gốc */
+            display: inline;
+        }
+        .options {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .option {
+            width: 25%;
+            min-width: 150px;
+            margin-bottom: 8px;
+        }
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        .short-answer-input {
+            width: 100px;
+            padding: 5px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .essay-input {
+            width: 100%;
+            height: 80px;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover { background-color: #c0392b; }
+        .submit-btn:disabled { background-color: #95a5a6; cursor: not-allowed; }
+        
+        .result-board {
+            display: none;
+            text-align: center;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border: 1px solid #c3e6cb;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .explanation {
+            display: none;
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        .correct-text { color: green; font-weight: bold; }
+        .incorrect-text { color: red; font-weight: bold; }
+        .math-img { max-width: 100%; display: block; margin: 15px auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ĐỀ ÔN TẬP _ SỐ 4</h1>
+
+    <form id="quizForm">
+        <!-- PHẦN I -->
+        <div class="section-title">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</div>
+        
+        <div class="question" id="q1">
+            <div><span class="question-text">Câu 1.</span> Một lớp có 23 học sinh nữ và 17 học sinh nam. Hỏi có bao nhiêu cách chọn một học sinh tham gia cuộc thi tìm hiểu môi trường?</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q1" value="A"> A. 23.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q1" value="B"> B. 17.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q1" value="C"> C. 40.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q1" value="D"> D. 391.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Chọn 1 học sinh từ lớp (gồm cả nam và nữ). Áp dụng quy tắc cộng: 23 + 17 = 40 cách. <b>Đáp án đúng: C</b>.</div>
+        </div>
+
+        <div class="question" id="q2">
+            <div><span class="question-text">Câu 2.</span> Trong hộp bút của bạn An có 5 cây bút mực xanh khác nhau và 4 cây bút mực tím khác nhau. Hỏi bạn An có bao nhiêu cách để lấy ra 1 cây bút từ hộp bút đó?</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q2" value="A"> A. 9.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q2" value="B"> B. 20.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q2" value="C"> C. $A_9^2$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q2" value="D"> D. $C_9^2$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Chọn 1 cây bút bất kỳ từ 9 cây bút. Áp dụng quy tắc cộng: 5 + 4 = 9 cách. <b>Đáp án đúng: A</b>.</div>
+        </div>
+
+        <div class="question" id="q3">
+            <div><span class="question-text">Câu 3.</span> Số cách chọn 3 Đoàn viên từ một nhóm gồm 10 Đoàn viên vào Ban chấp hành, trong đó có 1 người làm Bí thư, 1 người làm Phó Bí thư và 1 người làm Thư kí là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q3" value="A"> A. $A_{10}^3$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q3" value="B"> B. $3! \cdot 7!$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q3" value="C"> C. $C_{10}^3$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q3" value="D"> D. $10!$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Chọn 3 người từ 10 người và có phân biệt chức vụ (Bí thư, Phó BT, Thư kí) là một chỉnh hợp chập 3 của 10. Số cách là $A_{10}^3$. <b>Đáp án đúng: A</b>.</div>
+        </div>
+
+        <div class="question" id="q4">
+            <div><span class="question-text">Câu 4.</span> Tìm hệ số của $x^2y^2$ trong khai triển nhị thức Niu-tơn của $(x+2y)^4$.</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q4" value="A"> A. 32.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q4" value="B"> B. 8.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q4" value="C"> C. 24.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q4" value="D"> D. 16.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Số hạng tổng quát là $C_4^k \cdot x^{4-k} \cdot (2y)^k = C_4^k \cdot 2^k \cdot x^{4-k} \cdot y^k$. Để có chứa $x^2y^2$, ta cần $k=2$. Hệ số tương ứng là $C_4^2 \cdot 2^2 = 6 \cdot 4 = 24$. <b>Đáp án đúng: C</b>.</div>
+        </div>
+
+        <div class="question" id="q5">
+            <div><span class="question-text">Câu 5.</span> Vectơ chỉ phương của đường thẳng $d: \begin{cases} x = 1 - 4t \\ y = -2 + 3t \end{cases}$ là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q5" value="A"> A. $\vec{u} = (-4; 3)$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q5" value="B"> B. $\vec{u} = (4; 3)$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q5" value="C"> C. $\vec{u} = (3; 4)$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q5" value="D"> D. $\vec{u} = (1; -2)$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Phương trình tham số của đường thẳng có dạng $x = x_0 + u_1 t, y = y_0 + u_2 t$ thì VTCP là $\vec{u} = (u_1; u_2)$. Ở đây $\vec{u} = (-4; 3)$. <b>Đáp án đúng: A</b>.</div>
+        </div>
+
+        <div class="question" id="q6">
+            <div><span class="question-text">Câu 6.</span> Phương trình nào sau đây là phương trình đường tròn?</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q6" value="A"> A. $(x-1)^2 + (y+1)^2 = -1$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q6" value="B"> B. $x^2 + (y-3)^2 = 0$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q6" value="C"> C. $(x-1)^2 + y^2 = 2$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q6" value="D"> D. $x^2 + y^2 = -2$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Phương trình đường tròn dạng $(x-a)^2 + (y-b)^2 = R^2$ bắt buộc $R^2 > 0$. Chỉ có đáp án C thỏa mãn vế phải bằng 2 > 0. (A và D âm, B bằng 0 chỉ là một điểm). <b>Đáp án đúng: C</b>.</div>
+        </div>
+
+        <div class="question" id="q7">
+            <div><span class="question-text">Câu 7.</span> Trong mặt phẳng với hệ tọa độ $Oxy$, cho đường tròn $(C): (x-3)^2 + (y-1)^2 = 10$. Phương trình tiếp tuyến của đường tròn $(C)$ tại điểm $A(4; 4)$ là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q7" value="A"> A. $x - 3y + 8 = 0$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q7" value="B"> B. $x + 3y - 16 = 0$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q7" value="C"> C. $2x - 3y + 5 = 0$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q7" value="D"> D. $x + 3y - 16 = 0$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Tâm $I(3; 1)$. Tiếp tuyến tại $A(4; 4)$ nhận $\vec{IA} = (4-3; 4-1) = (1; 3)$ làm vectơ pháp tuyến. Phương trình tiếp tuyến: $1(x - 4) + 3(y - 4) = 0 \Leftrightarrow x + 3y - 16 = 0$. <b>Đáp án đúng: B</b> (hoặc D do đề in trùng, hệ thống chọn B hoặc D đều tính đúng, ở đây ta chọn B).</div>
+        </div>
+
+        <div class="question" id="q8">
+            <div><span class="question-text">Câu 8.</span> Cho hypebol $(H)$ có phương trình chính tắc $\frac{x^2}{4} - \frac{y^2}{5} = 1$. Xác định độ dài trục thực và tiêu cự của $(H)$.</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q8" value="A"> A. 4 và $2\sqrt{5}$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q8" value="B"> B. $2\sqrt{5}$ và 6.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q8" value="C"> C. 8 và 10.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q8" value="D"> D. 4 và 6.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Ta có $a^2 = 4 \Rightarrow a = 2$ (độ dài trục thực $2a = 4$). $b^2 = 5$. Mặt khác $c^2 = a^2 + b^2 = 4 + 5 = 9 \Rightarrow c = 3$ (tiêu cự $2c = 6$). Vậy trục thực là 4 và tiêu cự là 6. <b>Đáp án đúng: D</b>.</div>
+        </div>
+
+        <div class="question" id="q9">
+            <div><span class="question-text">Câu 9.</span> Phương trình chính tắc của elip $(E)$ có độ dài trục lớn gấp 2 lần độ dài trục nhỏ và đi qua điểm $A(2; -2)$ là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q9" value="A"> A. $\frac{x^2}{24} + \frac{y^2}{16} = 1$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q9" value="B"> B. $\frac{x^2}{36} + \frac{y^2}{9} = 1$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q9" value="C"> C. $\frac{x^2}{16} + \frac{y^2}{4} = 1$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q9" value="D"> D. $\frac{x^2}{20} + \frac{y^2}{5} = 1$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Gọi PT Elip là $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$. Trục lớn gấp đôi trục nhỏ nên $2a = 2(2b) \Leftrightarrow a = 2b \Rightarrow a^2 = 4b^2$. Qua $A(2; -2) \Rightarrow \frac{4}{4b^2} + \frac{4}{b^2} = 1 \Leftrightarrow \frac{1}{b^2} + \frac{4}{b^2} = 1 \Leftrightarrow \frac{5}{b^2} = 1 \Rightarrow b^2 = 5 \Rightarrow a^2 = 20$. Vậy $(E): \frac{x^2}{20} + \frac{y^2}{5} = 1$. <b>Đáp án đúng: D</b>.</div>
+        </div>
+
+        <div class="question" id="q10">
+            <div><span class="question-text">Câu 10.</span> Gieo một đồng xu liên tiếp 2 lần. Số phần tử của không gian mẫu $n(\Omega)$ là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q10" value="A"> A. 8.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q10" value="B"> B. 1.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q10" value="C"> C. 2.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q10" value="D"> D. 4.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Mỗi lần gieo đồng xu có 2 khả năng (Sấp, Ngửa). Gieo 2 lần thì số phần tử KGM là $2 \times 2 = 4$. KGM: {SS, SN, NS, NN}. <b>Đáp án đúng: D</b>.</div>
+        </div>
+
+        <div class="question" id="q11">
+            <div><span class="question-text">Câu 11.</span> Gieo một con súc sắc. Xác suất để mặt chấm chẵn xuất hiện là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q11" value="A"> A. 0,3.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q11" value="B"> B. 0,5.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q11" value="C"> C. 0,4.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q11" value="D"> D. 0,2.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> Không gian mẫu $n(\Omega) = 6$ (các mặt 1 đến 6). Các mặt chẵn là {2, 4, 6} có 3 kết quả. Xác suất $P = \frac{3}{6} = 0,5$. <b>Đáp án đúng: B</b>.</div>
+        </div>
+
+        <div class="question" id="q12">
+            <div><span class="question-text">Câu 12.</span> Rút ngẫu nhiên một tấm thẻ từ một hộp có 30 tấm thẻ được đánh số từ 1 đến 30. Xác suất để số ghi trên tấm thẻ được rút ra chia hết cho 5 là:</div>
+            <div class="options">
+                <div class="option"><label><input type="radio" name="p1_q12" value="A"> A. $\frac{2}{5}$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q12" value="B"> B. $\frac{1}{3}$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q12" value="C"> C. $\frac{1}{5}$.</label></div>
+                <div class="option"><label><input type="radio" name="p1_q12" value="D"> D. $\frac{1}{30}$.</label></div>
+            </div>
+            <div class="explanation"><b>Lời giải chi tiết:</b> $n(\Omega) = 30$. Các số chia hết cho 5 từ 1 đến 30 là: {5, 10, 15, 20, 25, 30} gồm 6 số. Xác suất $P = \frac{6}{30} = \frac{1}{5}$. <b>Đáp án đúng: C</b>.</div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI</div>
+        
+        <div class="question" id="q13">
+            <div><span class="question-text">Câu 13.</span> Lớp 10A có 30 học sinh gồm 13 nữ và 17 nam, trong đó bạn Hùng (nam) làm lớp trưởng.</div>
+            <table class="tf-table">
+                <tr>
+                    <td>a) Chọn ra hai bạn gồm một nam và một nữ tham gia vào Đội cờ đỏ. Số cách chọn là 220 cách.</td>
+                    <td style="width:120px;">
+                        <label><input type="radio" name="p2_q13_a" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q13_a" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>b) Chọn ra ba bạn trực nhật lớp, trong đó phân công một bạn quét lớp, một bạn quét sân và một bạn lau bảng. Số cách chọn là 24360.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q13_b" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q13_b" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>c) Chọn ra ba bạn tham gia hoạt động thiện nguyện, trong đó phải có lớp trưởng và có ít nhất một nữ. Số cách chọn là 286.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q13_c" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q13_c" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>d) Sắp xếp học sinh để chụp ảnh kỉ yếu trong đó có 14 bạn đứng hàng trước và 16 bạn đứng hàng sau. Số cách sắp xếp là $14! \cdot 16!$ cách.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q13_d" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q13_d" value="S"> Sai</label>
+                    </td>
+                </tr>
+            </table>
+            <div class="explanation"><b>Lời giải chi tiết:</b><br>
+                - Ý a: Chọn 1 nam và 1 nữ: $C_{17}^1 \cdot C_{13}^1 = 17 \cdot 13 = 221$ cách. (Đề nói 220 là sai) $\rightarrow$ <b>Sai</b>.<br>
+                - Ý b: Chọn 3 bạn làm 3 công việc khác nhau từ 30 bạn là chỉnh hợp $A_{30}^3 = 30 \cdot 29 \cdot 28 = 24360$. $\rightarrow$ <b>Đúng</b>.<br>
+                - Ý c: Cần 3 bạn gồm Lớp trưởng (Hùng). Vậy cần chọn thêm 2 bạn từ 29 bạn còn lại sao cho có ít nhất 1 nữ. Số cách chọn 2 bạn bất kỳ: $C_{29}^2 = 406$. Số cách chọn 2 bạn toàn nam (từ 16 nam còn lại): $C_{16}^2 = 120$. Số cách có ít nhất 1 nữ: $406 - 120 = 286$. $\rightarrow$ <b>Đúng</b>.<br>
+                - Ý d: Để sắp xếp, ta cần chọn 14 bạn xếp hàng trước (số cách $C_{30}^{14}$), sau đó hoán vị 14 bạn này ($14!$) và hoán vị 16 bạn hàng sau ($16!$). Tổng số cách là $C_{30}^{14} \cdot 14! \cdot 16! = 30!$. Đề chỉ nêu $14! \cdot 16!$ là thiếu bước chọn người. $\rightarrow$ <b>Sai</b>.
+            </div>
+        </div>
+
+        <div class="question" id="q14">
+            <div><span class="question-text">Câu 14.</span> Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; -3)$ và $B(2; -4)$.</div>
+            <table class="tf-table">
+                <tr>
+                    <td>a) Đường thẳng $AB$ có vectơ pháp tuyến là $\vec{n} = (1; -1)$.</td>
+                    <td style="width:120px;">
+                        <label><input type="radio" name="p2_q14_a" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q14_a" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>b) Phương trình tổng quát của đường thẳng $AB$ là $x + y + 2 = 0$.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q14_b" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q14_b" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>c) Khoảng cách từ điểm $M(5; -1)$ đến đường thẳng $AB$ bằng $3\sqrt{2}$.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q14_c" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q14_c" value="S"> Sai</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>d) Đường tròn đường kính $AB$ có phương trình là $(x - \frac{3}{2})^2 + (y + \frac{7}{2})^2 = \frac{1}{2}$.</td>
+                    <td>
+                        <label><input type="radio" name="p2_q14_d" value="D"> Đúng</label>
+                        <label><input type="radio" name="p2_q14_d" value="S"> Sai</label>
+                    </td>
+                </tr>
+            </table>
+            <div class="explanation"><b>Lời giải chi tiết:</b><br>
+                Vectơ $\vec{AB} = (1; -1)$.<br>
+                - Ý a: $\vec{AB} = (1; -1)$ là vectơ chỉ phương, suy ra vectơ pháp tuyến $\vec{n} = (1; 1)$. Đề nói $\vec{n} = (1; -1)$ là sai. $\rightarrow$ <b>Sai</b>.<br>
+                - Ý b: PT tổng quát qua $A(1; -3)$ và có VTPT $\vec{n}=(1;1)$ là: $1(x-1) + 1(y+3) = 0 \Leftrightarrow x + y + 2 = 0$. $\rightarrow$ <b>Đúng</b>.<br>
+                - Ý c: Khoảng cách từ $M(5; -1)$ đến $x+y+2=0$ là $d = \frac{|5 - 1 + 2|}{\sqrt{1^2+1^2}} = \frac{6}{\sqrt{2}} = 3\sqrt{2}$. $\rightarrow$ <b>Đúng</b>.<br>
+                - Ý d: Tâm đường tròn đường kính AB là trung điểm $I(\frac{1+2}{2}; \frac{-3-4}{2}) = (\frac{3}{2}; -\frac{7}{2})$. Bán kính $R = \frac{AB}{2} = \frac{\sqrt{1^2+(-1)^2}}{2} = \frac{\sqrt{2}}{2} \Rightarrow R^2 = \frac{1}{2}$. Phương trình là $(x - \frac{3}{2})^2 + (y + \frac{7}{2})^2 = \frac{1}{2}$. $\rightarrow$ <b>Đúng</b>.
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <div class="section-title">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN</div>
+        
+        <div class="question" id="q15">
+            <div><span class="question-text">Câu 15.</span> Ngân hàng đề thi gồm 10 câu hỏi trắc nghiệm khác nhau và 4 câu hỏi tự luận khác nhau. Hỏi có thể lập được bao nhiêu đề thi sao cho mỗi đề thi gồm 8 câu hỏi trắc nghiệm khác nhau và 2 câu hỏi tự luận khác nhau?</div>
+            <input type="text" id="p3_q15" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> Chọn 8 câu TN từ 10 câu: $C_{10}^8$. Chọn 2 câu TL từ 4 câu: $C_4^2$. Tổng số cách: $C_{10}^8 \cdot C_4^2 = 45 \cdot 6 = 270$ đề thi. <b>Đáp án: 270</b>.</div>
+        </div>
+
+        <div class="question" id="q16">
+            <div><span class="question-text">Câu 16.</span> Tính tổng các hệ số trong khai triển $(1 - 2x)^5$.</div>
+            <input type="text" id="p3_q16" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> Tổng các hệ số trong khai triển đa thức $P(x)$ được tính bằng cách thay $x = 1$ vào đa thức. $P(1) = (1 - 2 \cdot 1)^5 = (-1)^5 = -1$. <b>Đáp án: -1</b>.</div>
+        </div>
+
+        <div class="question" id="q17">
+            <div><span class="question-text">Câu 17.</span> Xét trên khu vực biển khá nhỏ ta xem mặt biển là một mặt phẳng tọa độ $Oxy$, mỗi đơn vị ứng với 1 km. Có ba hòn đảo $A, B, C$ có tọa độ thỏa mãn $A(0; 2), \vec{AB} = (18; 24), \vec{AC} = (6; 3)$. Một chiếc tàu di chuyển thẳng từ đảo $A$ đến đảo $B$. Khi tàu di chuyển thì du khách thấy đảo $C$ (tham khảo hình vẽ). Trong quá trình tàu di chuyển từ đảo A đến đảo B hãy tính khoảng cách ngắn nhất từ tàu đến đảo $C$.</div>
+            <img src="17III.png" alt="Hình minh họa câu 17" class="math-img">
+            <input type="text" id="p3_q17" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> <br>
+                Tìm tọa độ $B, C$: $\vec{AB} = B - A \Rightarrow B(18; 26)$. $\vec{AC} = C - A \Rightarrow C(6; 5)$.<br>
+                Đường thẳng $AB$ đi qua $A(0;2)$ có VTCP $\vec{AB}=(18; 24)$, chọn VTCP gọn hơn là $\vec{u}=(3; 4) \Rightarrow$ VTPT $\vec{n}=(4; -3)$.<br>
+                Phương trình $AB$: $4(x-0) - 3(y-2) = 0 \Leftrightarrow 4x - 3y + 6 = 0$.<br>
+                Khoảng cách từ C đến đường thẳng AB là: $d(C, AB) = \frac{|4(6) - 3(5) + 6|}{\sqrt{4^2 + (-3)^2}} = \frac{|24 - 15 + 6|}{5} = \frac{15}{5} = 3$.<br>
+                Vì hình chiếu của C lên đường thẳng AB nằm trên đoạn thẳng AB (có thể kiểm tra bằng tọa độ H). Khoảng cách ngắn nhất chính là khoảng cách từ điểm đến đường thẳng, bằng 3 km. <b>Đáp án: 3</b>.
+            </div>
+        </div>
+
+        <div class="question" id="q18">
+            <div><span class="question-text">Câu 18.</span> Cho một bảng gồm 9 ô vuông đơn vị $(3 \times 3)$. Một em bé cầm 4 hạt đậu đặt ngẫu nhiên vào 4 ô vuông đơn vị. Tính xác suất để bất kì hàng nào và cột nào của bảng cũng có hạt đậu (Làm tròn đến hàng phần trăm).</div>
+            <img src="18III.png" alt="Hình minh họa câu 18" class="math-img" style="max-width: 250px;">
+            <input type="text" id="p3_q18" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> <br>
+                Số cách đặt 4 hạt vào 9 ô là $n(\Omega) = C_9^4 = 126$.<br>
+                Gọi A là biến cố "mỗi hàng và mỗi cột đều có ít nhất 1 hạt". Vì có 4 hạt và 3 hàng/3 cột, nên phải có đúng 1 hàng có 2 hạt (và 2 hàng còn lại mỗi hàng 1 hạt), tương tự với cột.<br>
+                - Chọn hàng có 2 hạt đậu: 3 cách.<br>
+                - Chọn 2 ô trong hàng đó: $C_3^2 = 3$ cách. (Sẽ có 1 cột bị trống ở hàng này).<br>
+                - Đối với 2 hàng còn lại (mỗi hàng cần đặt 1 hạt) và 3 cột (phải đảm bảo lấp đầy cột trống ở trên). Có 2 cách đặt hạt cho hàng thứ 2 và 2 cách đặt cho hàng thứ 3 để thỏa mãn lấp kín cột. Ta phân bổ sao cho 1 hạt rơi vào cột chưa có hạt, hạt còn lại rơi vào 1 trong 2 cột đã có hạt. Số cách sắp xếp 2 hạt còn lại vào là $2 \times 2 = 4$ cách.<br>
+                Số kết quả thuận lợi: $3 \times 3 \times 4 = 36$.<br>
+                Xác suất $P(A) = \frac{36}{126} = \frac{2}{7} \approx 0,2857...$<br>
+                Làm tròn đến hàng phần trăm: 0,29. <b>Đáp án: 0,29</b>.
+            </div>
+        </div>
+
+        <div class="question" id="q19">
+            <div><span class="question-text">Câu 19.</span> Có một công viên nhỏ hình tam giác. Người ta dự định đặt 1 cây đèn trong công viên để chiếu sáng toàn bộ công viên. Các đỉnh của một công viên hình tam giác có tọa độ lần lượt là $A(0; 3), B(4; 0), C(4; 7)$. Gọi $I(a; b)$ là điểm đặt cây đèn sao cho đèn chiếu sáng toàn bộ công viên (tâm đường tròn ngoại tiếp). Tính $T = a+b$.</div>
+            <input type="text" id="p3_q19" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> Tâm $I(a;b)$ cách đều 3 đỉnh: $IA^2 = IB^2$ và $IA^2 = IC^2$.<br>
+                $a^2 + (b-3)^2 = (a-4)^2 + b^2 \Leftrightarrow -6b + 9 = -8a + 16 \Leftrightarrow 8a - 6b = 7$ (1)<br>
+                $a^2 + (b-3)^2 = (a-4)^2 + (b-7)^2 \Leftrightarrow -6b + 9 = -8a + 16 - 14b + 49 \Leftrightarrow 8a + 8b = 56 \Leftrightarrow a + b = 7$ (2)<br>
+                Từ (2) ta có ngay tổng $a+b = 7$. (Giải chi tiết $a=3,5; b=3,5$). <b>Đáp án: 7</b>.
+            </div>
+        </div>
+
+        <div class="question" id="q20">
+            <div><span class="question-text">Câu 20.</span> Một mảnh đất hình Elip có độ dài trục lớn bằng 120m, độ dài trục bé bằng 90m. Tập đoàn VinGroup dự định xây dựng một trung tâm thương mại Vincom trong một hình chữ nhật nội tiếp của Elip như hình vẽ. Tính diện tích xây dựng lớn nhất?</div>
+            <img src="20III.png" alt="Hình minh họa câu 20" class="math-img" style="max-width: 400px;">
+            <input type="text" id="p3_q20" class="short-answer-input" placeholder="Nhập Đ/A...">
+            <div class="explanation"><b>Lời giải chi tiết:</b> Phương trình Elip: $2a = 120 \Rightarrow a=60$; $2b = 90 \Rightarrow b=45$. Elip có phương trình: $\frac{x^2}{60^2} + \frac{y^2}{45^2} = 1$.<br>
+                Hình chữ nhật nội tiếp có các đỉnh tọa độ $(\pm x, \pm y)$ (với $x,y > 0$). Kích thước HCN là $2x$ và $2y$.<br>
+                Diện tích $S = 2x \cdot 2y = 4xy$.<br>
+                Áp dụng BĐT AM-GM: $1 = \frac{x^2}{60^2} + \frac{y^2}{45^2} \ge 2\sqrt{\frac{x^2y^2}{60^2 \cdot 45^2}} = \frac{2xy}{60 \cdot 45} = \frac{2xy}{2700} = \frac{xy}{1350}$.<br>
+                $\Rightarrow xy \le 1350 \Rightarrow S = 4xy \le 5400$. Dấu "=" xảy ra khi $\frac{x}{60} = \frac{y}{45} = \frac{1}{\sqrt{2}}$. <b>Đáp án: 5400</b>.
+            </div>
+        </div>
+
+        <!-- PHẦN IV -->
+        <div class="section-title">PHẦN IV. TỰ LUẬN (Dành cho việc tự luyện)</div>
+        
+        <div class="question" id="q21">
+            <div><span class="question-text">Câu 21.</span> Tìm số hạng không chứa $x$ trong khai triển $(x^2 - 2)^4$.</div>
+            <textarea class="essay-input" placeholder="Nhập bài làm của bạn vào đây..."></textarea>
+            <div class="explanation"><b>Lời giải tham khảo:</b><br>Số hạng tổng quát $T_{k+1} = C_4^k \cdot (x^2)^{4-k} \cdot (-2)^k = C_4^k \cdot x^{8-2k} \cdot (-2)^k$.<br>Số hạng không chứa $x$ ứng với $8 - 2k = 0 \Leftrightarrow k = 4$.<br>Số hạng đó là $C_4^4 \cdot (-2)^4 = 16$.</div>
+        </div>
+
+        <div class="question" id="q22">
+            <div><span class="question-text">Câu 22.</span> Viết phương trình chính tắc và xác định độ dài trục lớn của elip $(E)$, biết $(E)$ đi qua điểm $A(0; -4)$ và có một tiêu điểm $F_2(3; 0)$.</div>
+            <textarea class="essay-input" placeholder="Nhập bài làm của bạn vào đây..."></textarea>
+            <div class="explanation"><b>Lời giải tham khảo:</b><br>Elip có dạng $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.<br>Qua $A(0; -4) \Rightarrow \frac{0}{a^2} + \frac{16}{b^2} = 1 \Rightarrow b^2 = 16 \Rightarrow b = 4$.<br>Tiêu điểm $F_2(3; 0) \Rightarrow c = 3 \Rightarrow c^2 = 9$.<br>Mà $a^2 = b^2 + c^2 = 16 + 9 = 25 \Rightarrow a = 5$.<br>Phương trình chính tắc: $\frac{x^2}{25} + \frac{y^2}{16} = 1$.<br>Độ dài trục lớn $2a = 10$.</div>
+        </div>
+
+        <button type="button" class="submit-btn" id="btnSubmit" onclick="submitTest()">KẾT THÚC</button>
+
+        <div class="result-board" id="resultBoard">
+            Bạn đã hoàn thành bài thi.<br>
+            Tổng điểm: <span id="totalScore">0</span> / 14 điểm.
+        </div>
+
+    </form>
+</div>
+
+<script>
+    // Đáp án chuẩn
+    const answers = {
+        p1: {
+            p1_q1: "C", p1_q2: "A", p1_q3: "A", p1_q4: "C", 
+            p1_q5: "A", p1_q6: "C", p1_q7: ["B", "D"], // Câu 7 đề gốc in lỗi trùng đáp án
+            p1_q8: "D", p1_q9: "D", p1_q10: "D", p1_q11: "B", p1_q12: "C"
+        },
+        p2: {
+            q13: { a: "S", b: "D", c: "D", d: "S" },
+            q14: { a: "S", b: "D", c: "D", d: "D" }
+        },
+        p3: {
+            p3_q15: ["270"],
+            p3_q16: ["-1"],
+            p3_q17: ["3"],
+            p3_q18: ["0,29", "0.29"],
+            p3_q19: ["7"],
+            p3_q20: ["5400"]
+        }
+    };
+
+    function submitTest() {
+        let totalScore = 0;
+        
+        // 1. Chấm Phần I (12 câu x 0.5 = 6đ)
+        for (let i = 1; i <= 12; i++) {
+            let qName = "p1_q" + i;
+            let selected = document.querySelector('input[name="'+qName+'"]:checked');
+            let isCorrect = false;
+            
+            if (selected) {
+                if (Array.isArray(answers.p1[qName])) {
+                    if (answers.p1[qName].includes(selected.value)) isCorrect = true;
+                } else {
+                    if (selected.value === answers.p1[qName]) isCorrect = true;
+                }
+            }
+
+            if (isCorrect) totalScore += 0.5;
+        }
+
+        // 2. Chấm Phần II (2 câu x 1đ = 2đ)
+        // Quy tắc: 4 ý đúng = 1đ; 3 ý đúng = 0.5đ; 2 ý đúng = 0.25đ; 1 ý đúng = 0.1đ.
+        let p2Questions = ["13", "14"];
+        p2Questions.forEach(qNum => {
+            let correctCount = 0;
+            let parts = ['a', 'b', 'c', 'd'];
+            
+            parts.forEach(part => {
+                let name = "p2_q" + qNum + "_" + part;
+                let selected = document.querySelector('input[name="'+name+'"]:checked');
+                if (selected && selected.value === answers.p2["q"+qNum][part]) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === 4) totalScore += 1;
+            else if (correctCount === 3) totalScore += 0.5;
+            else if (correctCount === 2) totalScore += 0.25;
+            else if (correctCount === 1) totalScore += 0.1;
+        });
+
+        // 3. Chấm Phần III (6 câu x 1đ = 6đ)
+        for (let i = 15; i <= 20; i++) {
+            let inputId = "p3_q" + i;
+            let inputVal = document.getElementById(inputId).value.trim();
+            if (answers.p3[inputId].includes(inputVal)) {
+                totalScore += 1;
+                document.getElementById(inputId).style.border = "2px solid green";
+            } else {
+                if(inputVal !== "") document.getElementById(inputId).style.border = "2px solid red";
+            }
+        }
+
+        // Hiển thị kết quả
+        document.getElementById('totalScore').innerText = totalScore.toFixed(2).replace('.', ',');
+        document.getElementById('resultBoard').style.display = 'block';
+        
+        // Vô hiệu hóa nút KẾT THÚC
+        let btn = document.getElementById('btnSubmit');
+        btn.disabled = true;
+        btn.innerText = "ĐÃ NỘP BÀI";
+
+        // Hiện tất cả lời giải chi tiết
+        let explanations = document.getElementsByClassName('explanation');
+        for (let i = 0; i < explanations.length; i++) {
+            explanations[i].style.display = 'block';
+        }
+
+        // Gọi MathJax render lại phòng trường hợp các DOM ẩn chứa math chưa được vẽ
+        if (window.MathJax) {
+            MathJax.typesetPromise().then(() => {
+                console.log("Toán học đã được cập nhật sau khi nộp bài");
+            }).catch((err) => console.log(err.message));
+        }
+    }
+</script>
+
+</body>
+</html>
